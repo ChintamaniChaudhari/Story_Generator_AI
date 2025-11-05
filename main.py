@@ -7,16 +7,10 @@ from dotenv import load_dotenv
 from PIL import Image
 import pyttsx3
 
-# ----------------------------------
-# 🌱 Load environment variables
-# ----------------------------------
-#load_dotenv()
-GEMINI_API_KEY = "AIzaSyAVUT5QF0I59wsSIlxm_GBiJsgNgw2FXLw"
+GEMINI_API_KEY = "API_KEY"
 genai.configure(api_key=GEMINI_API_KEY)
 
-# ----------------------------------
-# 🧠 Load Stable Diffusion locally
-# ----------------------------------
+
 @st.cache_resource
 def load_model():
     model_id = "runwayml/stable-diffusion-v1-5"
@@ -27,9 +21,6 @@ def load_model():
 
 pipe = load_model()
 
-# ----------------------------------
-# 🎨 Image Generation (Local SD)
-# ----------------------------------
 def generate_image(prompt):
     try:
         image = pipe(prompt).images[0]
@@ -40,9 +31,6 @@ def generate_image(prompt):
         st.error(f"Image generation failed: {e}")
         return None
 
-# ----------------------------------
-# 📖 Story Generation (Gemini)
-# ----------------------------------
 def generate_story(scenario):
     prompt = f"""
     You are a creative storyteller. 
@@ -58,9 +46,7 @@ def generate_story(scenario):
         st.error(f"Gemini story generation failed: {e}")
         return ""
 
-# ----------------------------------
-# 🔊 Text to Speech (Free local engine)
-# ----------------------------------
+
 def text_to_speech(story_text):
     try:
         engine = pyttsx3.init()
@@ -71,9 +57,7 @@ def text_to_speech(story_text):
         st.error(f"Audio generation failed: {e}")
         return None
 
-# ----------------------------------
-# 🖥️ Streamlit App
-# ----------------------------------
+
 def main():
     st.set_page_config(page_title="StoryScape AI", page_icon="🎨", layout="wide")
     st.title("🎨 StoryScape AI — From Words to Worlds 🌍✨")
@@ -113,6 +97,6 @@ def main():
 
         st.success("✅ Story generation complete!")
 
-# ----------------------------------
 if __name__ == "__main__":
     main()
+
